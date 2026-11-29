@@ -33,7 +33,15 @@
         "league_id": 42,
         "league": "Champions League",
         "venue": "Villa Park",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "DAZN US (Español)"
+                ]
+            }
+        ]
     },
     {
         "match_id": 6106262,
@@ -663,15 +671,6 @@
         "league_id": 8944,
         "league": "National League South",
         "venue": "Morrow Stadium",
-        "tv_channels": []
-    },
-    {
-        "match_id": 5907730,
-        "kickoff": 1796759100,
-        "fixture": "Hampton & Richmond vs Salisbury",
-        "league_id": 8944,
-        "league": "National League South",
-        "venue": "Beveree Stadium",
         "tv_channels": []
     },
     {
