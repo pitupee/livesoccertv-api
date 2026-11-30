@@ -24,7 +24,15 @@
         "league_id": 42,
         "league": "Champions League",
         "venue": "Emirates Stadium",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "DAZN US (Español)"
+                ]
+            }
+        ]
     },
     {
         "match_id": 6106270,
@@ -69,7 +77,15 @@
         "league_id": 42,
         "league": "Champions League",
         "venue": "Philips Stadion",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "DAZN US (Español)"
+                ]
+            }
+        ]
     },
     {
         "match_id": 6106399,
@@ -123,6 +139,15 @@
         "league_id": 330,
         "league": "Cup",
         "venue": "Alphamega Stadium",
+        "tv_channels": []
+    },
+    {
+        "match_id": 6834163,
+        "kickoff": 1796835600,
+        "fixture": "Palmeiras vs Toluca",
+        "league_id": 10703,
+        "league": "FIFA Intercontinental Cup",
+        "venue": "Jassim Bin Hamad Stadium",
         "tv_channels": []
     },
     {
