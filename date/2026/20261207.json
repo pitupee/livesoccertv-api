@@ -70,6 +70,26 @@
         "tv_channels": []
     },
     {
+        "match_id": 73884886,
+        "kickoff": 1796634000,
+        "fixture": "Dagon Star United FC vs Chinland FC",
+        "league_id": 19248,
+        "league": "National League",
+        "country": "Myanmar",
+        "venue": "TBA",
+        "tv_channels": []
+    },
+    {
+        "match_id": 73884888,
+        "kickoff": 1796634000,
+        "fixture": "Yangon City FC vs Ispe FC",
+        "league_id": 19248,
+        "league": "National League",
+        "country": "Myanmar",
+        "venue": "TBA",
+        "tv_channels": []
+    },
+    {
         "match_id": 73409362,
         "kickoff": 1796639400,
         "fixture": "Araz Nakhchivan PFK vs Qarabag",
@@ -427,7 +447,15 @@
         "league": "LALIGA HYPERMOTION",
         "country": "Spain",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "ESPN+"
+                ]
+            }
+        ]
     },
     {
         "match_id": 71998302,
@@ -597,7 +625,15 @@
         "league": "Serie A",
         "country": "Italy",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "Paramount+"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72477658,
@@ -777,7 +813,15 @@
         "league": "FA Cup",
         "country": "England",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "ESPN+"
+                ]
+            }
+        ]
     },
     {
         "match_id": 71945448,
@@ -787,7 +831,15 @@
         "league": "Serie A",
         "country": "Italy",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "Paramount+"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72037484,
@@ -817,7 +869,16 @@
         "league": "LaLiga",
         "country": "Spain",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "ESPN Deportes",
+                    "ESPN+"
+                ]
+            }
+        ]
     },
     {
         "match_id": 75574848,
