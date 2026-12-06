@@ -1,5 +1,16 @@
+"""Football fixtures from the football.com public API.
+
+Writes three feeds:
+  today.json                   featured matches (unchanged format)
+  date/<YYYY>/<YYYYMMDD>.json  every match of a UTC day, 30 days ahead
+  football-data.json           matches starting within the next 7 days
+"""
 import json
-from datetime import datetime, timezone
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
 
 try:
     from curl_cffi import requests
@@ -8,7 +19,7 @@ except ImportError:
     import requests
     USE_CURL_CFFI = False
 
-URL = "https://www.football.com/api/ng/factsCenter/event/firstSearch"
+API = "https://www.football.com/api/ng/factsCenter"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
@@ -17,58 +28,210 @@ HEADERS = {
     "Origin": "https://www.football.com",
 }
 
+PAGE_SIZE = 100
+MAX_PAGES = 60
+PAGE_DELAY = 1
+RETRIES = 3
 
-def fetch_all():
+# date/ keeps yesterday's file and is rewritten from today to LAST_OFFSET.
+FIRST_OFFSET = -1
+LAST_OFFSET = 30
+
+# football-data.json window
+FUTURE_DAYS = 7
+LIVE_GRACE_MINUTES = 180
+
+
+def api_get(path, params):
+    last_error = None
+    for attempt in range(RETRIES):
+        try:
+            kwargs = {"params": params, "headers": HEADERS, "timeout": 60}
+            if USE_CURL_CFFI:
+                kwargs["impersonate"] = "chrome124"
+            resp = requests.get(f"{API}/{path}", **kwargs)
+            resp.raise_for_status()
+            body = resp.json()
+            if body.get("bizCode") != 10000:
+                raise RuntimeError(f"API error: {body.get('message')}")
+            return body["data"]
+        except Exception as e:
+            last_error = e
+            time.sleep(2 ** attempt)
+    raise RuntimeError(f"{path} failed after {RETRIES} attempts: {last_error}")
+
+
+def numeric_id(raw):
+    """'sr:match:71945452' -> 71945452"""
+    tail = str(raw or "").split(":")[-1]
+    return int(tail) if tail.isdigit() else tail
+
+
+# ---------------------------------------------------------------- today.json
+
+def fetch_featured():
+    data = api_get("event/firstSearch",
+                   {"keyword": "BestOdds", "offset": 0, "pageSize": 500})
     seen = set()
-    all_matches = []
-
-    if USE_CURL_CFFI:
-        resp = requests.get(
-            URL,
-            params={"keyword": "BestOdds", "offset": 0, "pageSize": 500},
-            headers=HEADERS,
-            impersonate="chrome124",
-            timeout=15,
-        )
-    else:
-        resp = requests.get(
-            URL,
-            params={"keyword": "BestOdds", "offset": 0, "pageSize": 500},
-            headers=HEADERS,
-            timeout=15,
-        )
-    resp.raise_for_status()
-    body = resp.json()
-
-    if body.get("bizCode") != 10000:
-        raise RuntimeError(f"API error: {body.get('message')}")
-
-    live = body["data"].get("live", [])
-    pre = body["data"].get("preMatch", [])
-
-    for m in live + pre:
-        raw_id = m.get("eventId", "")
-        match_id = raw_id.split(":")[-1] if ":" in raw_id else raw_id
+    matches = []
+    for m in data.get("live", []) + data.get("preMatch", []):
+        match_id = str(m.get("eventId", "")).split(":")[-1]
         if match_id in seen:
             continue
         seen.add(match_id)
         ts = m.get("estimateStartTime", 0) / 1000
-        all_matches.append({
+        matches.append({
             "matchId": match_id,
             "estimateStartTime": m.get("estimateStartTime"),
             "time": datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "homeTeamName": m.get("homeTeamName"),
             "awayTeamName": m.get("awayTeamName"),
         })
+    return matches
 
-    return all_matches
+
+# ------------------------------------------------------------- full schedule
+
+def fetch_schedule():
+    """All upcoming football events, paged. Returns (events, total reported)."""
+    events = {}
+    total = 0
+    for page in range(1, MAX_PAGES + 1):
+        data = api_get("pcUpcomingEvents", {
+            "sportId": "sr:sport:1",
+            "marketId": "1",
+            "pageSize": PAGE_SIZE,
+            "pageNum": page,
+            "option": 1,
+        })
+        total = data.get("totalNum") or total
+        page_events = [
+            e for t in data.get("tournaments") or []
+            for e in t.get("events") or []
+        ]
+        for e in page_events:
+            if e.get("eventId") and e.get("estimateStartTime"):
+                events[e["eventId"]] = e
+        print(f"  page {page}: {len(page_events)} events")
+        if not page_events or page * PAGE_SIZE >= total:
+            break
+        time.sleep(PAGE_DELAY)
+    return list(events.values()), total
 
 
-def save(matches):
+def league_of(e):
+    cat = (e.get("sport") or {}).get("category") or {}
+    tour = cat.get("tournament") or {}
+    return numeric_id(tour.get("id")), cat.get("name") or "", tour.get("name") or "Football"
+
+
+def write_date_files(events, now):
+    by_day = {}
+    for e in events:
+        kickoff = int(e["estimateStartTime"] / 1000)
+        league_id, country, league = league_of(e)
+        day = datetime.fromtimestamp(kickoff, tz=timezone.utc).strftime("%Y%m%d")
+        by_day.setdefault(day, []).append({
+            "match_id": numeric_id(e["eventId"]),
+            "kickoff": kickoff,
+            "fixture": f"{e.get('homeTeamName')} vs {e.get('awayTeamName')}",
+            "league_id": league_id,
+            "league": league,
+            "country": country,
+            # football.com has no stadium or broadcaster data; the fields stay
+            # so existing readers of these files keep working.
+            "venue": "TBA",
+            "tv_channels": [],
+        })
+
+    window = [(now + timedelta(days=o)).strftime("%Y%m%d")
+              for o in range(FIRST_OFFSET, LAST_OFFSET + 1)]
+    rewrite = set(window[-FIRST_OFFSET:])  # today onwards
+    keep = set()
+    written = 0
+
+    for day in window:
+        path = os.path.join("date", day[:4], day + ".json")
+        if day not in rewrite:
+            keep.add(path)  # yesterday: leave as the previous run wrote it
+            continue
+        matches = sorted(by_day.get(day, []),
+                         key=lambda m: (m["kickoff"], m["match_id"]))
+        if not matches:
+            continue  # stale file for this day, if any, is removed below
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(matches, f, indent=4, ensure_ascii=False)
+        keep.add(path)
+        written += len(matches)
+
+    for root, _, files in os.walk("date"):
+        for name in files:
+            path = os.path.join(root, name)
+            if name.endswith(".json") and path not in keep:
+                os.remove(path)
+                print(f"  deleted {path}")
+
+    return written
+
+
+def team_slug(name):
+    if not name:
+        return "unknown"
+    return re.sub(r"[^a-z0-9]", "", name.strip().lower()) or "unknown"
+
+
+def write_football_data(events, now):
+    start_min = now - timedelta(minutes=LIVE_GRACE_MINUTES)
+    start_max = now + timedelta(days=FUTURE_DAYS)
+    matches = []
+    for e in events:
+        start = datetime.fromtimestamp(e["estimateStartTime"] / 1000, tz=timezone.utc)
+        if start < start_min or start > start_max:
+            continue
+        team1 = e.get("homeTeamName") or "TBD"
+        team2 = e.get("awayTeamName") or "TBD"
+        slug = team_slug(team1)
+        matches.append({
+            "team1": team1,
+            "team2": team2,
+            "team1_logo": e.get("homeTeamIcon") or "",
+            "team2_logo": e.get("awayTeamIcon") or "",
+            "league": league_of(e)[2],
+            "start": start.strftime("%Y-%m-%dT%H:%MZ"),
+            "duration": 2.2,
+            "details_url": f"https://home.getemoji.online/?yosintv={slug}",
+            "streaming_url": f"https://cdn.singhs.com.np/{slug}.json",
+            "event_id": numeric_id(e["eventId"]),
+            "football_data": None,
+        })
+    matches.sort(key=lambda m: (m["start"], m["event_id"]))
+    with open("football-data.json", "w", encoding="utf-8") as f:
+        json.dump({"matches": matches}, f, ensure_ascii=False, indent=2)
+    return len(matches)
+
+
+def main():
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    now = datetime.now(timezone.utc)
+
+    # Fetch everything first: a failed fetch raises here and leaves the
+    # previous files untouched instead of overwriting them with thin ones.
+    featured = fetch_featured()
+    events, total = fetch_schedule()
+
+    if not events:
+        sys.exit("[-] football.com returned no upcoming events")
+    if len(events) < total * 0.8:
+        sys.exit(f"[-] got only {len(events)} of {total} events, not writing")
+
     with open("today.json", "w", encoding="utf-8") as f:
-        json.dump(matches, f, indent=2, ensure_ascii=False)
-    print(f"[{datetime.now()}] Saved {len(matches)} matches to today.json")
+        json.dump(featured, f, indent=2, ensure_ascii=False)
+    print(f"Saved {len(featured)} matches to today.json")
+
+    print(f"Saved {write_date_files(events, now)} matches to date/")
+    print(f"Saved {write_football_data(events, now)} matches to football-data.json")
 
 
 if __name__ == "__main__":
-    save(fetch_all())
+    main()
