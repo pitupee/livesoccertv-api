@@ -5,17 +5,16 @@ Writes three feeds:
   date/<YYYY>/<YYYYMMDD>.json  every match of a UTC day, 30 days ahead
   football-data.json           matches starting within the next 7 days
 
-TV channels in date/ come from ESPN's open scoreboard API, which lists
-broadcasters for the United States only.
+football.com has no broadcaster data. tv_channels in date/ are carried over
+by match_id from the file the previous run wrote, so listings that are
+already there (the last ones Fotmob published) survive the daily rewrite.
 """
 import json
 import os
 import re
 import sys
 import time
-import unicodedata
 from datetime import datetime, timedelta, timezone
-from difflib import SequenceMatcher
 
 try:
     from curl_cffi import requests
@@ -46,13 +45,13 @@ LAST_OFFSET = 30
 FUTURE_DAYS = 7
 LIVE_GRACE_MINUTES = 180
 
-ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
-# ESPN names broadcasters about two weeks ahead.
-TV_DAYS = 14
-TV_COUNTRY = {"country": "United States", "country_code": "US"}
-# Two listings are the same match when they kick off this close together
-# and the team names agree.
-KICKOFF_TOLERANCE = 30 * 60
+# football.com tournament number -> the league_id Fotmob used for that league.
+# Leagues missing from the file get UNMAPPED_LEAGUE_OFFSET + their football.com
+# number, because the raw numbers collide with Fotmob ids of other leagues
+# (football.com 47 is the Danish 1. Division, Fotmob 47 is the Premier League).
+LEAGUE_IDS_FILE = "league_ids.json"
+UNMAPPED_LEAGUE_OFFSET = 1_000_000
+_league_ids = None
 
 
 def http_json(url, params, headers=None):
@@ -138,110 +137,30 @@ def fetch_schedule():
     return list(events.values()), total
 
 
+def load_league_ids():
+    with open(LEAGUE_IDS_FILE, encoding="utf-8") as f:
+        return {int(k): v["league_id"] for k, v in json.load(f).items()}
+
+
 def league_of(e):
+    """(league_id, country, league name) with the id readers know from the
+    Fotmob era; see LEAGUE_IDS_FILE."""
+    global _league_ids
+    if _league_ids is None:
+        _league_ids = load_league_ids()
     cat = (e.get("sport") or {}).get("category") or {}
     tour = cat.get("tournament") or {}
-    return numeric_id(tour.get("id")), cat.get("name") or "", tour.get("name") or "Football"
+    source_id = numeric_id(tour.get("id"))
+    if source_id in _league_ids:
+        league_id = _league_ids[source_id]
+    elif isinstance(source_id, int):
+        league_id = UNMAPPED_LEAGUE_OFFSET + source_id
+    else:
+        league_id = source_id
+    return league_id, cat.get("name") or "", tour.get("name") or "Football"
 
 
 # --------------------------------------------------------------- TV channels
-
-NAME_NOISE = {"fc", "cf", "afc", "sc", "ac", "cd", "ca", "fk", "sk", "if",
-              "bk", "club", "de", "the", "1", "women", "w", "u19", "u21", "u23"}
-NAME_ALIASES = {"man": "manchester", "utd": "united", "st": "saint",
-                "ath": "athletic", "atl": "atletico", "dep": "deportivo"}
-PHRASE_ALIASES = {"m gladbach": "monchengladbach",
-                  "psg": "paris saint germain",
-                  "internazionale": "inter"}
-
-
-def norm_name(name):
-    text = unicodedata.normalize("NFKD", name or "")
-    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
-    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
-    for short, full in PHRASE_ALIASES.items():
-        text = re.sub(rf"\b{short}\b", full, text)
-    words = [NAME_ALIASES.get(w, w) for w in text.split()]
-    kept = [w for w in words if w not in NAME_NOISE]
-    return " ".join(kept or words)
-
-
-def name_score(a, b):
-    if not a or not b:
-        return 0.0
-    if a == b:
-        return 1.0
-    ta, tb = set(a.split()), set(b.split())
-    if ta <= tb or tb <= ta:
-        return 0.9
-    return SequenceMatcher(None, a, b).ratio()
-
-
-def fetch_espn_day(day):
-    """Broadcast listings for one UTC day (YYYYMMDD) -> list of dicts."""
-    data = http_json(ESPN_URL, {"dates": day, "limit": 1000})
-    listings = []
-    for e in data.get("events") or []:
-        comp = (e.get("competitions") or [{}])[0]
-        channels = set()
-        for b in comp.get("geoBroadcasts") or []:
-            name = ((b.get("media") or {}).get("shortName") or "").strip()
-            if name and (b.get("region") or "us") == "us":
-                channels.add(name)
-        if not channels:
-            continue
-        teams = {c.get("homeAway"): (c.get("team") or {}).get("displayName")
-                 for c in comp.get("competitors") or []}
-        try:
-            kickoff = int(datetime.strptime(e["date"], "%Y-%m-%dT%H:%MZ")
-                          .replace(tzinfo=timezone.utc).timestamp())
-        except (KeyError, ValueError):
-            continue
-        listings.append({
-            "kickoff": kickoff,
-            "home": norm_name(teams.get("home")),
-            "away": norm_name(teams.get("away")),
-            "channels": sorted(channels),
-        })
-    return listings
-
-
-def fetch_tv_listings(now):
-    """Returns (listings, days that could not be fetched)."""
-    listings, failed_days = [], set()
-    for offset in range(FIRST_OFFSET, TV_DAYS + 1):
-        day = (now + timedelta(days=offset)).strftime("%Y%m%d")
-        try:
-            listings.extend(fetch_espn_day(day))
-        except Exception as e:
-            failed_days.add(day)
-            print(f"::warning::ESPN TV listings failed for {day}: {e}")
-        time.sleep(0.3)
-    return listings, failed_days
-
-
-def match_tv(events, listings):
-    """event id -> channels, each ESPN listing used for at most one event."""
-    candidates = []
-    for e in events:
-        kickoff = e["estimateStartTime"] / 1000
-        home, away = norm_name(e.get("homeTeamName")), norm_name(e.get("awayTeamName"))
-        for i, l in enumerate(listings):
-            if abs(l["kickoff"] - kickoff) > KICKOFF_TOLERANCE:
-                continue
-            hs, as_ = name_score(home, l["home"]), name_score(away, l["away"])
-            lo, hi = min(hs, as_), max(hs, as_)
-            if lo >= 0.6 or (hi >= 0.9 and lo >= 0.4):
-                candidates.append((hs + as_, e["eventId"], i))
-
-    tv, used = {}, set()
-    for _, event_id, i in sorted(candidates, reverse=True):
-        if event_id in tv or i in used:
-            continue
-        used.add(i)
-        tv[event_id] = listings[i]["channels"]
-    return tv
-
 
 def previous_tv(path):
     """match_id -> tv_channels from the file written by the previous run."""
@@ -252,7 +171,7 @@ def previous_tv(path):
         return {}
 
 
-def write_date_files(events, now, tv, tv_failed_days):
+def write_date_files(events, now):
     by_day = {}
     for e in events:
         kickoff = int(e["estimateStartTime"] / 1000)
@@ -268,10 +187,7 @@ def write_date_files(events, now, tv, tv_failed_days):
             # football.com has no stadium data; the field stays so existing
             # readers of these files keep working.
             "venue": "TBA",
-            "tv_channels": (
-                [dict(TV_COUNTRY, channels=tv[e["eventId"]])]
-                if e["eventId"] in tv else []
-            ),
+            "tv_channels": [],
         })
 
     window = [(now + timedelta(days=o)).strftime("%Y%m%d")
@@ -289,12 +205,9 @@ def write_date_files(events, now, tv, tv_failed_days):
                          key=lambda m: (m["kickoff"], m["match_id"]))
         if not matches:
             continue  # stale file for this day, if any, is removed below
-        if day in tv_failed_days:
-            # ESPN was unreachable for this day: keep what we already had
-            # rather than blanking the channels.
-            old = previous_tv(path)
-            for m in matches:
-                m["tv_channels"] = m["tv_channels"] or old.get(m["match_id"], [])
+        old = previous_tv(path)
+        for m in matches:
+            m["tv_channels"] = old.get(m["match_id"], [])
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(matches, f, indent=4, ensure_ascii=False)
@@ -366,11 +279,7 @@ def main():
         json.dump(featured, f, indent=2, ensure_ascii=False)
     print(f"Saved {len(featured)} matches to today.json")
 
-    listings, tv_failed_days = fetch_tv_listings(now)
-    tv = match_tv(events, listings)
-    print(f"TV: {len(listings)} ESPN listings, {len(tv)} matched to fixtures")
-
-    written, with_tv = write_date_files(events, now, tv, tv_failed_days)
+    written, with_tv = write_date_files(events, now)
     print(f"Saved {written} matches to date/ ({with_tv} with TV channels)")
     print(f"Saved {write_football_data(events, now)} matches to football-data.json")
 

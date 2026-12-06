@@ -3,7 +3,7 @@
         "match_id": 76241786,
         "kickoff": 1796601600,
         "fixture": "Liga Deportiva Alajuelense vs CS Cartagines",
-        "league_id": 40249,
+        "league_id": 1040249,
         "league": "CONCACAF Central American Cup",
         "country": "International Clubs",
         "venue": "TBA",
@@ -13,7 +13,7 @@
         "match_id": 77360266,
         "kickoff": 1796601600,
         "fixture": "CSD Tristan Suarez vs Colon de Santa Fe",
-        "league_id": 703,
+        "league_id": 1000703,
         "league": "Primera Nacional",
         "country": "Argentina",
         "venue": "TBA",
@@ -23,7 +23,7 @@
         "match_id": 77367760,
         "kickoff": 1796601600,
         "fixture": "Diriangen FC Diriamba vs Real Esteli FC",
-        "league_id": 19242,
+        "league_id": 1019242,
         "league": "Primera Division",
         "country": "Nicaragua",
         "venue": "TBA",
@@ -33,7 +33,7 @@
         "match_id": 77358556,
         "kickoff": 1796605200,
         "fixture": "CA Rosario Central vs Boca Juniors",
-        "league_id": 155,
+        "league_id": 1000155,
         "league": "Primera LPF",
         "country": "Argentina",
         "venue": "TBA",
@@ -43,7 +43,7 @@
         "match_id": 77357952,
         "kickoff": 1796609220,
         "fixture": "CD Guadalajara vs CF Monterrey",
-        "league_id": 27464,
+        "league_id": 1027464,
         "league": "Liga MX",
         "country": "Mexico",
         "venue": "TBA",
@@ -53,7 +53,7 @@
         "match_id": 111111114362690,
         "kickoff": 1796632200,
         "fixture": "Persiku Kudus vs Sumsel United",
-        "league_id": 20560,
+        "league_id": 1020560,
         "league": "Championship",
         "country": "Indonesia",
         "venue": "TBA",
@@ -63,7 +63,7 @@
         "match_id": 111111114362697,
         "kickoff": 1796632200,
         "fixture": "Rans Nusantara vs Barito Putera",
-        "league_id": 20560,
+        "league_id": 1020560,
         "league": "Championship",
         "country": "Indonesia",
         "venue": "TBA",
@@ -73,7 +73,7 @@
         "match_id": 73884886,
         "kickoff": 1796634000,
         "fixture": "Dagon Star United FC vs Chinland FC",
-        "league_id": 19248,
+        "league_id": 1019248,
         "league": "National League",
         "country": "Myanmar",
         "venue": "TBA",
@@ -83,7 +83,7 @@
         "match_id": 73884888,
         "kickoff": 1796634000,
         "fixture": "Yangon City FC vs Ispe FC",
-        "league_id": 19248,
+        "league_id": 1019248,
         "league": "National League",
         "country": "Myanmar",
         "venue": "TBA",
@@ -93,17 +93,25 @@
         "match_id": 73409362,
         "kickoff": 1796639400,
         "fixture": "Araz Nakhchivan PFK vs Qarabag",
-        "league_id": 709,
+        "league_id": 262,
         "league": "Premier League",
         "country": "Azerbaijan",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Azerbaijan",
+                "country_code": "AZ",
+                "channels": [
+                    "CBC Sport"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72045860,
         "kickoff": 1796641200,
         "fixture": "KF Shkendija Haracine vs FK Vardar Skopje",
-        "league_id": 199,
+        "league_id": 1000199,
         "league": "1. MFL",
         "country": "North Macedonia",
         "venue": "TBA",
@@ -113,27 +121,73 @@
         "match_id": 72409826,
         "kickoff": 1796641200,
         "fixture": "Veres Rivne vs FC Livyi Bereh Kyiv",
-        "league_id": 218,
+        "league_id": 441,
         "league": "Premier League",
         "country": "Ukraine",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Australia",
+                "country_code": "AU",
+                "channels": [
+                    "OneFootball PPV"
+                ]
+            },
+            {
+                "country": "Japan",
+                "country_code": "JP",
+                "channels": [
+                    "OneFootball PPV"
+                ]
+            },
+            {
+                "country": "Ukraine",
+                "country_code": "UA",
+                "channels": [
+                    "Kyivstar",
+                    "UPL TV"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72409828,
         "kickoff": 1796641200,
         "fixture": "FC Zorya Luhansk vs FK Kudrivka",
-        "league_id": 218,
+        "league_id": 441,
         "league": "Premier League",
         "country": "Ukraine",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Australia",
+                "country_code": "AU",
+                "channels": [
+                    "OneFootball PPV"
+                ]
+            },
+            {
+                "country": "Japan",
+                "country_code": "JP",
+                "channels": [
+                    "OneFootball PPV"
+                ]
+            },
+            {
+                "country": "Ukraine",
+                "country_code": "UA",
+                "channels": [
+                    "Kyivstar",
+                    "UPL TV"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72962408,
         "kickoff": 1796641200,
         "fixture": "Gil Vicente FC vs Leixoes SC",
-        "league_id": 26080,
+        "league_id": 1026080,
         "league": "U23 Liga Next Gen",
         "country": "Portugal",
         "venue": "TBA",
@@ -143,7 +197,7 @@
         "match_id": 74090546,
         "kickoff": 1796641200,
         "fixture": "SHB Da Nang vs The Cong - Viettel FC",
-        "league_id": 626,
+        "league_id": 9088,
         "league": "V-League 1",
         "country": "Vietnam",
         "venue": "TBA",
@@ -153,7 +207,7 @@
         "match_id": 72045866,
         "kickoff": 1796644800,
         "fixture": "GFK Tikvesh 1930 vs FK Sileks Kratovo",
-        "league_id": 199,
+        "league_id": 1000199,
         "league": "1. MFL",
         "country": "North Macedonia",
         "venue": "TBA",
@@ -163,7 +217,7 @@
         "match_id": 72083178,
         "kickoff": 1796644800,
         "fixture": "FK Radnicki Nis vs FK IMT Novi Beograd",
-        "league_id": 210,
+        "league_id": 182,
         "league": "Superliga",
         "country": "Serbia",
         "venue": "TBA",
@@ -173,7 +227,7 @@
         "match_id": 72466678,
         "kickoff": 1796644800,
         "fixture": "PFC CSKA SOFIA II vs FC Pirin Blagoevgrad",
-        "league_id": 1135,
+        "league_id": 9096,
         "league": "Vtora Liga",
         "country": "Bulgaria",
         "venue": "TBA",
@@ -183,17 +237,26 @@
         "match_id": 72942594,
         "kickoff": 1796644800,
         "fixture": "Prachuap FC vs BG Pathum United",
-        "league_id": 1032,
+        "league_id": 8984,
         "league": "Thai League 1",
         "country": "Thailand",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Thailand",
+                "country_code": "TH",
+                "channels": [
+                    "AIS PLAY",
+                    "MONOMAX"
+                ]
+            }
+        ]
     },
     {
         "match_id": 77403336,
         "kickoff": 1796644800,
         "fixture": "FC Drita vs KF Dukagjini",
-        "league_id": 14189,
+        "league_id": 1014189,
         "league": "Superliga",
         "country": "Kosovo",
         "venue": "TBA",
@@ -203,7 +266,7 @@
         "match_id": 77403338,
         "kickoff": 1796644800,
         "fixture": "FC Prishtina vs SC Gjilani",
-        "league_id": 14189,
+        "league_id": 1014189,
         "league": "Superliga",
         "country": "Kosovo",
         "venue": "TBA",
@@ -213,7 +276,7 @@
         "match_id": 73326582,
         "kickoff": 1796645400,
         "fixture": "AL Hilal (Ksa) vs AL Ettifaq U21",
-        "league_id": 48513,
+        "league_id": 1048513,
         "league": "U21 Elite League",
         "country": "Saudi Arabia",
         "venue": "TBA",
@@ -223,27 +286,44 @@
         "match_id": 73206634,
         "kickoff": 1796645700,
         "fixture": "Al-Zlfe vs Damac FC",
-        "league_id": 2298,
+        "league_id": 10721,
         "league": "Division 1",
         "country": "Saudi Arabia",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "Thmanyah"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72814336,
         "kickoff": 1796646600,
         "fixture": "FK Vora vs Af Elbasani",
-        "league_id": 720,
+        "league_id": 260,
         "league": "Kategoria Superiore",
         "country": "Albania",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Albania",
+                "country_code": "AL",
+                "channels": [
+                    "RTSH App",
+                    "RTSH Sport"
+                ]
+            }
+        ]
     },
     {
         "match_id": 73753220,
         "kickoff": 1796646600,
         "fixture": "KS Beselidhja vs Bylis Ballsh",
-        "league_id": 722,
+        "league_id": 1000722,
         "league": "Kategoria e Pare",
         "country": "Albania",
         "venue": "TBA",
@@ -253,7 +333,7 @@
         "match_id": 74172588,
         "kickoff": 1796648400,
         "fixture": "Nestos Chrysoupoli FC vs Apollon Kalamarias",
-        "league_id": 186,
+        "league_id": 8815,
         "league": "Super League 2",
         "country": "Greece",
         "venue": "TBA",
@@ -263,7 +343,7 @@
         "match_id": 74172590,
         "kickoff": 1796648400,
         "fixture": "Pas Pyrgos vs Kallithea FC",
-        "league_id": 186,
+        "league_id": 8815,
         "league": "Super League 2",
         "country": "Greece",
         "venue": "TBA",
@@ -273,7 +353,7 @@
         "match_id": 75834508,
         "kickoff": 1796648400,
         "fixture": "Chanmari FC vs Nagaland United SC",
-        "league_id": 848,
+        "league_id": 1000848,
         "league": "IFL",
         "country": "India",
         "venue": "TBA",
@@ -283,7 +363,7 @@
         "match_id": 77356148,
         "kickoff": 1796648400,
         "fixture": "Sporting Ben Arous vs Stade Soussienf",
-        "league_id": 20578,
+        "league_id": 1020578,
         "league": "Ligue 2",
         "country": "Tunisia",
         "venue": "TBA",
@@ -293,7 +373,7 @@
         "match_id": 77356150,
         "kickoff": 1796648400,
         "fixture": "CS Msaken vs AS Megrine",
-        "league_id": 20578,
+        "league_id": 1020578,
         "league": "Ligue 2",
         "country": "Tunisia",
         "venue": "TBA",
@@ -303,7 +383,7 @@
         "match_id": 77356158,
         "kickoff": 1796648400,
         "fixture": "OC Kerkennah vs AS Soliman",
-        "league_id": 20578,
+        "league_id": 1020578,
         "league": "Ligue 2",
         "country": "Tunisia",
         "venue": "TBA",
@@ -313,7 +393,7 @@
         "match_id": 77356160,
         "kickoff": 1796648400,
         "fixture": "US Tataouine vs CS Chebba",
-        "league_id": 20578,
+        "league_id": 1020578,
         "league": "Ligue 2",
         "country": "Tunisia",
         "venue": "TBA",
@@ -323,17 +403,25 @@
         "match_id": 75755084,
         "kickoff": 1796650800,
         "fixture": "Abha Club vs Al-Kholood",
-        "league_id": 955,
+        "league_id": 536,
         "league": "Saudi Pro League",
         "country": "Saudi Arabia",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "Thmanyah"
+                ]
+            }
+        ]
     },
     {
         "match_id": 73836114,
         "kickoff": 1796651100,
         "fixture": "Pakhtakor vs Tractor Tabriz",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
@@ -343,27 +431,47 @@
         "match_id": 72735948,
         "kickoff": 1796652000,
         "fixture": "Igdir FK vs Sivasspor",
-        "league_id": 98,
+        "league_id": 165,
         "league": "1. Lig",
         "country": "Turkiye",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "Digiturk Play",
+                    "TRT Spor",
+                    "beIN SPORTS CONNECT"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72735964,
         "kickoff": 1796652000,
         "fixture": "Mardin 1969 Spor vs Sariyer SK",
-        "league_id": 98,
+        "league_id": 165,
         "league": "1. Lig",
         "country": "Turkiye",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "Digiturk Play",
+                    "TRT Spor",
+                    "beIN SPORTS CONNECT"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72962420,
         "kickoff": 1796652000,
         "fixture": "Sporting Braga vs Academico Viseu",
-        "league_id": 26080,
+        "league_id": 1026080,
         "league": "U23 Liga Next Gen",
         "country": "Portugal",
         "venue": "TBA",
@@ -373,17 +481,25 @@
         "match_id": 73206638,
         "kickoff": 1796653800,
         "fixture": "Hajer FC vs Al-Wehda FC",
-        "league_id": 2298,
+        "league_id": 10721,
         "league": "Division 1",
         "country": "Saudi Arabia",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "Thmanyah"
+                ]
+            }
+        ]
     },
     {
         "match_id": 73326574,
         "kickoff": 1796653800,
         "fixture": "AL Fateh vs AL Qadisiya",
-        "league_id": 48513,
+        "league_id": 1048513,
         "league": "U21 Elite League",
         "country": "Saudi Arabia",
         "venue": "TBA",
@@ -393,7 +509,7 @@
         "match_id": 73326576,
         "kickoff": 1796654700,
         "fixture": "Al Faisaly vs AL Ansar U21",
-        "league_id": 48513,
+        "league_id": 1048513,
         "league": "U21 Elite League",
         "country": "Saudi Arabia",
         "venue": "TBA",
@@ -403,7 +519,7 @@
         "match_id": 73326578,
         "kickoff": 1796655300,
         "fixture": "AL Jabalain FC U21 vs Damac U21",
-        "league_id": 48513,
+        "league_id": 1048513,
         "league": "U21 Elite League",
         "country": "Saudi Arabia",
         "venue": "TBA",
@@ -413,65 +529,95 @@
         "match_id": 72388130,
         "kickoff": 1796655600,
         "fixture": "ACS Sepsi OSK Sfantu Gheorghe vs FC Corvinul Hunedoara 1921",
-        "league_id": 152,
+        "league_id": 189,
         "league": "Superliga",
         "country": "Romania",
         "venue": "TBA",
-        "tv_channels": []
-    },
-    {
-        "match_id": 72814338,
-        "kickoff": 1796655600,
-        "fixture": "Skenderbeu Korce vs KF Teuta",
-        "league_id": 720,
-        "league": "Kategoria Superiore",
-        "country": "Albania",
-        "venue": "TBA",
-        "tv_channels": []
-    },
-    {
-        "match_id": 73409358,
-        "kickoff": 1796655600,
-        "fixture": "Safa vs Neftchi Baku PFC",
-        "league_id": 709,
-        "league": "Premier League",
-        "country": "Azerbaijan",
-        "venue": "TBA",
-        "tv_channels": []
-    },
-    {
-        "match_id": 72477650,
-        "kickoff": 1796656500,
-        "fixture": "Burgos CF vs Cadiz",
-        "league_id": 54,
-        "league": "LALIGA HYPERMOTION",
-        "country": "Spain",
-        "venue": "TBA",
         "tv_channels": [
             {
-                "country": "United States",
-                "country_code": "US",
+                "country": "Romania",
+                "country_code": "RO",
                 "channels": [
-                    "ESPN+"
+                    "Digi Online",
+                    "Digi Sport 1",
+                    "Orange TV Go",
+                    "Prima Sport",
+                    "Prima TV"
                 ]
             }
         ]
     },
     {
+        "match_id": 72814338,
+        "kickoff": 1796655600,
+        "fixture": "Skenderbeu Korce vs KF Teuta",
+        "league_id": 260,
+        "league": "Kategoria Superiore",
+        "country": "Albania",
+        "venue": "TBA",
+        "tv_channels": [
+            {
+                "country": "Albania",
+                "country_code": "AL",
+                "channels": [
+                    "RTSH App",
+                    "RTSH Sport"
+                ]
+            }
+        ]
+    },
+    {
+        "match_id": 73409358,
+        "kickoff": 1796655600,
+        "fixture": "Safa vs Neftchi Baku PFC",
+        "league_id": 262,
+        "league": "Premier League",
+        "country": "Azerbaijan",
+        "venue": "TBA",
+        "tv_channels": [
+            {
+                "country": "Azerbaijan",
+                "country_code": "AZ",
+                "channels": [
+                    "CBC Sport"
+                ]
+            }
+        ]
+    },
+    {
+        "match_id": 72477650,
+        "kickoff": 1796656500,
+        "fixture": "Burgos CF vs Cadiz",
+        "league_id": 140,
+        "league": "LALIGA HYPERMOTION",
+        "country": "Spain",
+        "venue": "TBA",
+        "tv_channels": []
+    },
+    {
         "match_id": 71998302,
         "kickoff": 1796659200,
         "fixture": "Ludogorets vs PFC Cherno More Varna",
-        "league_id": 247,
+        "league_id": 270,
         "league": "Parva Liga",
         "country": "Bulgaria",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Bulgaria",
+                "country_code": "BG",
+                "channels": [
+                    "Diema Sport",
+                    "Play Diema Xtra"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72083172,
         "kickoff": 1796659200,
         "fixture": "OFK Beograd vs Cukaricki",
-        "league_id": 210,
+        "league_id": 182,
         "league": "Superliga",
         "country": "Serbia",
         "venue": "TBA",
@@ -481,27 +627,45 @@
         "match_id": 73836116,
         "kickoff": 1796659200,
         "fixture": "Al Wasl FC vs Al-Ittihad Club",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Netherlands",
+                "country_code": "NL",
+                "channels": [
+                    "ESPN 3 NL",
+                    "ESPN Watch NL"
+                ]
+            }
+        ]
     },
     {
         "match_id": 73836118,
         "kickoff": 1796659200,
         "fixture": "Al Qadsiah vs Al-Shamal",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Netherlands",
+                "country_code": "NL",
+                "channels": [
+                    "ESPN 2 NL",
+                    "ESPN Watch NL"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72230910,
         "kickoff": 1796661000,
         "fixture": "Polonia Bytom vs Bruk-Bet Termalica Nieciecza",
-        "league_id": 229,
+        "league_id": 197,
         "league": "1. Liga",
         "country": "Poland",
         "venue": "TBA",
@@ -511,17 +675,26 @@
         "match_id": 71913158,
         "kickoff": 1796662800,
         "fixture": "HNK Rijeka vs NK Lokomotiva Zagreb",
-        "league_id": 170,
+        "league_id": 252,
         "league": "HNL",
         "country": "Croatia",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Croatia",
+                "country_code": "HR",
+                "channels": [
+                    "MAX To Go",
+                    "Max Sport 1"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72121068,
         "kickoff": 1796662800,
         "fixture": "FK Napredak Krusevac vs FK Javor Ivanjica",
-        "league_id": 721,
+        "league_id": 1000721,
         "league": "Prva Liga",
         "country": "Serbia",
         "venue": "TBA",
@@ -531,37 +704,66 @@
         "match_id": 72723360,
         "kickoff": 1796662800,
         "fixture": "Kasimpasa Istanbul vs Goztepe Izmir",
-        "league_id": 52,
+        "league_id": 71,
         "league": "Super Lig",
         "country": "Turkiye",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "Digiturk Play",
+                    "beIN SPORTS CONNECT"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72735950,
         "kickoff": 1796662800,
         "fixture": "Fatih Karagumruk Istanbul vs Van Spor FK",
-        "league_id": 98,
+        "league_id": 165,
         "league": "1. Lig",
         "country": "Turkiye",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "Digiturk Play",
+                    "TRT Spor",
+                    "beIN SPORTS CONNECT"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72735958,
         "kickoff": 1796662800,
         "fixture": "Esenler Erokspor vs Pendikspor",
-        "league_id": 98,
+        "league_id": 165,
         "league": "1. Lig",
         "country": "Turkiye",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "Digiturk Play",
+                    "TRT Spor",
+                    "beIN SPORTS CONNECT"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72936174,
         "kickoff": 1796662800,
         "fixture": "Panaitolikos Agrinio vs Atromitos Athinon",
-        "league_id": 185,
+        "league_id": 135,
         "league": "Super League",
         "country": "Greece",
         "venue": "TBA",
@@ -571,17 +773,25 @@
         "match_id": 73160526,
         "kickoff": 1796662800,
         "fixture": "Omonia Aradippou vs Aris Limassol",
-        "league_id": 171,
+        "league_id": 136,
         "league": "1st Division",
         "country": "Cyprus",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Cyprus",
+                "country_code": "CY",
+                "channels": [
+                    "Cytavision on the Go"
+                ]
+            }
+        ]
     },
     {
         "match_id": 75661194,
         "kickoff": 1796662800,
         "fixture": "Bnei Yehuda Tel Aviv FC vs Maccabi Kabilio Jaffa",
-        "league_id": 727,
+        "league_id": 128,
         "league": "National League",
         "country": "Israel",
         "venue": "TBA",
@@ -591,7 +801,7 @@
         "match_id": 75661196,
         "kickoff": 1796662800,
         "fixture": "Maccabi Ironi Kiryat Gat vs Hapoel Kfar Shalem FC",
-        "league_id": 727,
+        "league_id": 128,
         "league": "National League",
         "country": "Israel",
         "venue": "TBA",
@@ -601,7 +811,7 @@
         "match_id": 75661198,
         "kickoff": 1796662800,
         "fixture": "FC Kafr Qasim vs Maccabi Bney Reine",
-        "league_id": 727,
+        "league_id": 128,
         "league": "National League",
         "country": "Israel",
         "venue": "TBA",
@@ -611,7 +821,7 @@
         "match_id": 77501418,
         "kickoff": 1796662800,
         "fixture": "Maccabi Herzliya vs Hapoel Rishon Lezion FC",
-        "league_id": 727,
+        "league_id": 128,
         "league": "National League",
         "country": "Israel",
         "venue": "TBA",
@@ -621,16 +831,117 @@
         "match_id": 71945464,
         "kickoff": 1796664600,
         "fixture": "Venezia FC vs Sassuolo",
-        "league_id": 23,
+        "league_id": 55,
         "league": "Serie A",
         "country": "Italy",
         "venue": "TBA",
         "tv_channels": [
             {
+                "country": "Albania",
+                "country_code": "AL",
+                "channels": [
+                    "Tring Sport 1"
+                ]
+            },
+            {
+                "country": "Andorra",
+                "country_code": "AD",
+                "channels": [
+                    "DAZN"
+                ]
+            },
+            {
+                "country": "Belgium",
+                "country_code": "BE",
+                "channels": [
+                    "DAZN (BE)"
+                ]
+            },
+            {
+                "country": "Canada",
+                "country_code": "CA",
+                "channels": [
+                    "DAZN Canada"
+                ]
+            },
+            {
+                "country": "Finland",
+                "country_code": "FI",
+                "channels": [
+                    "MTV Urheilu 1"
+                ]
+            },
+            {
+                "country": "France",
+                "country_code": "FR",
+                "channels": [
+                    "DAZN.com (FR)"
+                ]
+            },
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "DAZN Deutschland"
+                ]
+            },
+            {
+                "country": "Indonesia",
+                "country_code": "ID",
+                "channels": [
+                    "Vidio"
+                ]
+            },
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "STARZPLAY"
+                ]
+            },
+            {
+                "country": "Morocco",
+                "country_code": "MA",
+                "channels": [
+                    "STARZPLAY"
+                ]
+            },
+            {
+                "country": "Norway",
+                "country_code": "NO",
+                "channels": [
+                    "VG TV"
+                ]
+            },
+            {
+                "country": "Sweden",
+                "country_code": "SE",
+                "channels": [
+                    "TV4 Play Sport",
+                    "TV4 Sportkanalen"
+                ]
+            },
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "S Sport"
+                ]
+            },
+            {
+                "country": "United Kingdom",
+                "country_code": "GB",
+                "channels": [
+                    "DAZN UK"
+                ]
+            },
+            {
                 "country": "United States",
                 "country_code": "US",
                 "channels": [
-                    "Paramount+"
+                    "Paramount+ (US)",
+                    "Peacock (Español)",
+                    "Universo"
                 ]
             }
         ]
@@ -639,7 +950,7 @@
         "match_id": 72477658,
         "kickoff": 1796664600,
         "fixture": "Cordoba CF vs Las Palmas",
-        "league_id": 54,
+        "league_id": 140,
         "league": "LALIGA HYPERMOTION",
         "country": "Spain",
         "venue": "TBA",
@@ -649,17 +960,26 @@
         "match_id": 72814334,
         "kickoff": 1796664600,
         "fixture": "FC Dinamo City vs Vllaznia Shkoder",
-        "league_id": 720,
+        "league_id": 260,
         "league": "Kategoria Superiore",
         "country": "Albania",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Albania",
+                "country_code": "AL",
+                "channels": [
+                    "RTSH App",
+                    "RTSH Sport"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72225460,
         "kickoff": 1796665500,
         "fixture": "Maccabi Netanya FC vs Maccabi Petah Tikva FC",
-        "league_id": 266,
+        "league_id": 127,
         "league": "Premier League",
         "country": "Israel",
         "venue": "TBA",
@@ -669,7 +989,7 @@
         "match_id": 71925130,
         "kickoff": 1796666400,
         "fixture": "Viborg FF vs SonderjyskE",
-        "league_id": 39,
+        "league_id": 46,
         "league": "Superliga",
         "country": "Denmark",
         "venue": "TBA",
@@ -679,17 +999,33 @@
         "match_id": 72043380,
         "kickoff": 1796666400,
         "fixture": "Wisla Plock vs WKS Slask Wroclaw",
-        "league_id": 202,
+        "league_id": 196,
         "league": "Ekstraklasa",
         "country": "Poland",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Canada",
+                "country_code": "CA",
+                "channels": [
+                    "beIN Sport Canada"
+                ]
+            },
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "beIN SPORTS (US)",
+                    "beIN Sports CONNECT (US)"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72225462,
         "kickoff": 1796666400,
         "fixture": "Bnei Sakhnin FC vs Hapoel Tel Aviv FC",
-        "league_id": 266,
+        "league_id": 127,
         "league": "Premier League",
         "country": "Israel",
         "venue": "TBA",
@@ -699,17 +1035,29 @@
         "match_id": 72388138,
         "kickoff": 1796666400,
         "fixture": "FC Dinamo Bucuresti 1948 vs ASC Otelul Galati",
-        "league_id": 152,
+        "league_id": 189,
         "league": "Superliga",
         "country": "Romania",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Romania",
+                "country_code": "RO",
+                "channels": [
+                    "Digi Online",
+                    "Digi Sport 1",
+                    "Orange TV Go",
+                    "Prima Sport",
+                    "Prima TV"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72531704,
         "kickoff": 1796666400,
         "fixture": "UD Leiria vs GD Chaves",
-        "league_id": 239,
+        "league_id": 185,
         "league": "Liga Portugal 2",
         "country": "Portugal",
         "venue": "TBA",
@@ -719,7 +1067,7 @@
         "match_id": 73160516,
         "kickoff": 1796666400,
         "fixture": "Anorthosis Famagusta vs AEK Larnaca",
-        "league_id": 171,
+        "league_id": 136,
         "league": "1st Division",
         "country": "Cyprus",
         "venue": "TBA",
@@ -729,7 +1077,7 @@
         "match_id": 73160524,
         "kickoff": 1796666400,
         "fixture": "Als Omonia vs AC Omonia Nicosia",
-        "league_id": 171,
+        "league_id": 136,
         "league": "1st Division",
         "country": "Cyprus",
         "venue": "TBA",
@@ -739,7 +1087,7 @@
         "match_id": 73836120,
         "kickoff": 1796667300,
         "fixture": "Esteghlal FC Tehran vs FK Neftchi Fargona",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
@@ -749,17 +1097,34 @@
         "match_id": 73836124,
         "kickoff": 1796667300,
         "fixture": "Al Hilal SFC vs Al Ain FC",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "Sportdigital+",
+                    "Sportdigital1+"
+                ]
+            },
+            {
+                "country": "Netherlands",
+                "country_code": "NL",
+                "channels": [
+                    "ESPN 2 NL",
+                    "ESPN Watch NL"
+                ]
+            }
+        ]
     },
     {
         "match_id": 73836128,
         "kickoff": 1796667300,
         "fixture": "Al Sadd SC vs Al Quwa Al Jawiya",
-        "league_id": 463,
+        "league_id": 525,
         "league": "AFC Champions League Elite",
         "country": "International Clubs",
         "venue": "TBA",
@@ -769,17 +1134,26 @@
         "match_id": 72044888,
         "kickoff": 1796670000,
         "fixture": "Jong PSV Eindhoven vs De Graafschap",
-        "league_id": 131,
+        "league_id": 111,
         "league": "Eerste Divisie",
         "country": "Netherlands",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Netherlands",
+                "country_code": "NL",
+                "channels": [
+                    "ESPN NL",
+                    "ESPN Watch NL"
+                ]
+            }
+        ]
     },
     {
         "match_id": 77389476,
         "kickoff": 1796670000,
         "fixture": "FC Dordrecht vs Vitesse Arnhem",
-        "league_id": 131,
+        "league_id": 111,
         "league": "Eerste Divisie",
         "country": "Netherlands",
         "venue": "TBA",
@@ -789,7 +1163,7 @@
         "match_id": 77389538,
         "kickoff": 1796670000,
         "fixture": "Jong AZ Alkmaar vs TOP Oss",
-        "league_id": 131,
+        "league_id": 111,
         "league": "Eerste Divisie",
         "country": "Netherlands",
         "venue": "TBA",
@@ -799,7 +1173,7 @@
         "match_id": 77397040,
         "kickoff": 1796670000,
         "fixture": "Jong FC Utrecht vs Almere City FC",
-        "league_id": 131,
+        "league_id": 111,
         "league": "Eerste Divisie",
         "country": "Netherlands",
         "venue": "TBA",
@@ -809,16 +1183,67 @@
         "match_id": 76511410,
         "kickoff": 1796671800,
         "fixture": "Guiseley FC vs Notts County",
-        "league_id": 19,
+        "league_id": 132,
         "league": "FA Cup",
         "country": "England",
         "venue": "TBA",
         "tv_channels": [
             {
+                "country": "Canada",
+                "country_code": "CA",
+                "channels": [
+                    "Sportsnet NOW",
+                    "Sportsnet World",
+                    "Sportsnet+"
+                ]
+            },
+            {
+                "country": "Finland",
+                "country_code": "FI",
+                "channels": [
+                    "V Sport 2 Suomi",
+                    "Viaplay FI"
+                ]
+            },
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "DAZN Deutschland"
+                ]
+            },
+            {
+                "country": "Ireland",
+                "country_code": "IE",
+                "channels": [
+                    "NOW ROI",
+                    "TNT Sports 1",
+                    "TNT Sports Ultimate"
+                ]
+            },
+            {
+                "country": "Norway",
+                "country_code": "NO",
+                "channels": [
+                    "V sport 2 NO",
+                    "Viaplay NO"
+                ]
+            },
+            {
+                "country": "United Kingdom",
+                "country_code": "GB",
+                "channels": [
+                    "HBO Max (UK)",
+                    "TNT Sports 1",
+                    "TNT Sports Ultimate"
+                ]
+            },
+            {
                 "country": "United States",
                 "country_code": "US",
                 "channels": [
-                    "ESPN+"
+                    "ESPN Select",
+                    "ESPN Unlimited"
                 ]
             }
         ]
@@ -827,16 +1252,117 @@
         "match_id": 71945448,
         "kickoff": 1796672700,
         "fixture": "Fiorentina vs Cagliari",
-        "league_id": 23,
+        "league_id": 55,
         "league": "Serie A",
         "country": "Italy",
         "venue": "TBA",
         "tv_channels": [
             {
+                "country": "Albania",
+                "country_code": "AL",
+                "channels": [
+                    "Tring Sport 1"
+                ]
+            },
+            {
+                "country": "Andorra",
+                "country_code": "AD",
+                "channels": [
+                    "DAZN"
+                ]
+            },
+            {
+                "country": "Belgium",
+                "country_code": "BE",
+                "channels": [
+                    "DAZN (BE)"
+                ]
+            },
+            {
+                "country": "Canada",
+                "country_code": "CA",
+                "channels": [
+                    "DAZN Canada"
+                ]
+            },
+            {
+                "country": "Finland",
+                "country_code": "FI",
+                "channels": [
+                    "MTV Urheilu 2"
+                ]
+            },
+            {
+                "country": "France",
+                "country_code": "FR",
+                "channels": [
+                    "DAZN.com (FR)"
+                ]
+            },
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "DAZN Deutschland"
+                ]
+            },
+            {
+                "country": "Indonesia",
+                "country_code": "ID",
+                "channels": [
+                    "Vidio"
+                ]
+            },
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "STARZPLAY"
+                ]
+            },
+            {
+                "country": "Morocco",
+                "country_code": "MA",
+                "channels": [
+                    "STARZPLAY"
+                ]
+            },
+            {
+                "country": "Norway",
+                "country_code": "NO",
+                "channels": [
+                    "VG TV"
+                ]
+            },
+            {
+                "country": "Sweden",
+                "country_code": "SE",
+                "channels": [
+                    "TV4 Fotboll",
+                    "TV4 Play Sport"
+                ]
+            },
+            {
+                "country": "Türkiye",
+                "country_code": "TR",
+                "channels": [
+                    "S Sport"
+                ]
+            },
+            {
+                "country": "United Kingdom",
+                "country_code": "GB",
+                "channels": [
+                    "DAZN UK"
+                ]
+            },
+            {
                 "country": "United States",
                 "country_code": "US",
                 "channels": [
-                    "Paramount+"
+                    "Paramount+ (US)",
+                    "Peacock (Español)",
+                    "Universo"
                 ]
             }
         ]
@@ -845,7 +1371,7 @@
         "match_id": 72037484,
         "kickoff": 1796672700,
         "fixture": "Rodez Aveyron Football vs Reims",
-        "league_id": 182,
+        "league_id": 110,
         "league": "Ligue 2",
         "country": "France",
         "venue": "TBA",
@@ -855,7 +1381,7 @@
         "match_id": 73294894,
         "kickoff": 1796672700,
         "fixture": "SS Monopoli vs Giugliano Calcio 1928",
-        "league_id": 26558,
+        "league_id": 147,
         "league": "Serie C, Group C",
         "country": "Italy",
         "venue": "TBA",
@@ -865,17 +1391,167 @@
         "match_id": 72478762,
         "kickoff": 1796673600,
         "fixture": "Sevilla vs Malaga CF",
-        "league_id": 8,
+        "league_id": 87,
         "league": "LaLiga",
         "country": "Spain",
         "venue": "TBA",
         "tv_channels": [
             {
+                "country": "Andorra",
+                "country_code": "AD",
+                "channels": [
+                    "DAZN"
+                ]
+            },
+            {
+                "country": "Armenia",
+                "country_code": "AM",
+                "channels": [
+                    "FAST TV"
+                ]
+            },
+            {
+                "country": "Bangladesh",
+                "country_code": "BD",
+                "channels": [
+                    "FanCode"
+                ]
+            },
+            {
+                "country": "Belgium",
+                "country_code": "BE",
+                "channels": [
+                    "DAZN (BE)"
+                ]
+            },
+            {
+                "country": "Canada",
+                "country_code": "CA",
+                "channels": [
+                    "TSN+"
+                ]
+            },
+            {
+                "country": "China",
+                "country_code": "CN",
+                "channels": [
+                    "Migu"
+                ]
+            },
+            {
+                "country": "Finland",
+                "country_code": "FI",
+                "channels": [
+                    "Disney+ Suomi"
+                ]
+            },
+            {
+                "country": "France",
+                "country_code": "FR",
+                "channels": [
+                    "DAZN.com (FR)"
+                ]
+            },
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "DAZN Deutschland"
+                ]
+            },
+            {
+                "country": "Hong Kong",
+                "country_code": "HK",
+                "channels": [
+                    "Now Player"
+                ]
+            },
+            {
+                "country": "India",
+                "country_code": "IN",
+                "channels": [
+                    "Fancode"
+                ]
+            },
+            {
+                "country": "Italy",
+                "country_code": "IT",
+                "channels": [
+                    "DAZN Italia"
+                ]
+            },
+            {
+                "country": "Montenegro",
+                "country_code": "ME",
+                "channels": [
+                    "beIN SPORTS CONNECT"
+                ]
+            },
+            {
+                "country": "Morocco",
+                "country_code": "MA",
+                "channels": [
+                    "beIN SPORTS CONNECT"
+                ]
+            },
+            {
+                "country": "Norway",
+                "country_code": "NO",
+                "channels": [
+                    "TV 2 Play (NO)"
+                ]
+            },
+            {
+                "country": "Pakistan",
+                "country_code": "PK",
+                "channels": [
+                    "FanCode"
+                ]
+            },
+            {
+                "country": "Singapore",
+                "country_code": "SG",
+                "channels": [
+                    "beIN Sports Connect Singapore"
+                ]
+            },
+            {
+                "country": "South Korea",
+                "country_code": "KR",
+                "channels": [
+                    "Coupang Play"
+                ]
+            },
+            {
+                "country": "Sweden",
+                "country_code": "SE",
+                "channels": [
+                    "Disney+ Sverige"
+                ]
+            },
+            {
+                "country": "Thailand",
+                "country_code": "TH",
+                "channels": [
+                    "beIN SPORTS CONNECT"
+                ]
+            },
+            {
+                "country": "United Kingdom",
+                "country_code": "GB",
+                "channels": [
+                    "Premier Sports 1 UK",
+                    "Premier Sports Player"
+                ]
+            },
+            {
                 "country": "United States",
                 "country_code": "US",
                 "channels": [
                     "ESPN Deportes",
-                    "ESPN+"
+                    "ESPN Select",
+                    "ESPN Unlimited",
+                    "Fubo Sports"
                 ]
             }
         ]
@@ -884,17 +1560,55 @@
         "match_id": 75574848,
         "kickoff": 1796673600,
         "fixture": "Hibernian FC vs Rangers",
-        "league_id": 36,
+        "league_id": 64,
         "league": "Premiership",
         "country": "Scotland",
         "venue": "TBA",
-        "tv_channels": []
+        "tv_channels": [
+            {
+                "country": "Germany",
+                "country_code": "DE",
+                "channels": [
+                    "Sportdigital FUSSBALL",
+                    "Sportdigital+"
+                ]
+            },
+            {
+                "country": "Ireland",
+                "country_code": "IE",
+                "channels": [
+                    "NOW ROI",
+                    "Sky Sports Football",
+                    "Sky Sports Main Event",
+                    "Sky Sports Main Event UHD",
+                    "Sky Sports+ app"
+                ]
+            },
+            {
+                "country": "United Kingdom",
+                "country_code": "GB",
+                "channels": [
+                    "NOW",
+                    "Sky Sports Football",
+                    "Sky Sports Main Event",
+                    "Sky Sports Main Event UHD",
+                    "Sky Sports+ app"
+                ]
+            },
+            {
+                "country": "United States",
+                "country_code": "US",
+                "channels": [
+                    "Paramount+ (US)"
+                ]
+            }
+        ]
     },
     {
         "match_id": 72531036,
         "kickoff": 1796674500,
         "fixture": "Alverca Futebol vs Moreirense FC",
-        "league_id": 238,
+        "league_id": 61,
         "league": "Liga Portugal",
         "country": "Portugal",
         "venue": "TBA",
@@ -904,7 +1618,7 @@
         "match_id": 77436088,
         "kickoff": 1796681100,
         "fixture": "Molynes vs Humble Lions FC",
-        "league_id": 1892,
+        "league_id": 1001892,
         "league": "Premier League",
         "country": "Jamaica",
         "venue": "TBA",
@@ -914,7 +1628,7 @@
         "match_id": 77225184,
         "kickoff": 1796684400,
         "fixture": "CA Nacional Potosi vs San Antonio Bulo Bulo",
-        "league_id": 33980,
+        "league_id": 144,
         "league": "Division Profesional",
         "country": "Bolivia",
         "venue": "TBA",
@@ -924,7 +1638,7 @@
         "match_id": 77225186,
         "kickoff": 1796684400,
         "fixture": "Blooming Santa Cruz vs Real Potosi",
-        "league_id": 33980,
+        "league_id": 144,
         "league": "Division Profesional",
         "country": "Bolivia",
         "venue": "TBA",
@@ -934,7 +1648,7 @@
         "match_id": 77225188,
         "kickoff": 1796684400,
         "fixture": "Independiente Petrolero vs The Strongest",
-        "league_id": 33980,
+        "league_id": 144,
         "league": "Division Profesional",
         "country": "Bolivia",
         "venue": "TBA",
